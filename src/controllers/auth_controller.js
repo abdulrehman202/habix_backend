@@ -8,14 +8,14 @@ import hashPassword from '../utils/hash_password.js';
 
 class AuthController {
 
-    login = (req, res) => {
+    login = async (req, res) => {
         const { email, password } = req.body;
         var token = generateToken({ email: email, password: password });
         var refreshToken = generateRefreshToken({ email: email, password: password });
         res.send({ token: token, refreshToken: refreshToken })
     }
 
-    refreshToken = (req, res) => {
+    refreshToken = async (req, res) => {
         const { refreshToken } = req.body;
         var payLoad = extractPaylod(refreshToken);
         try {
@@ -37,7 +37,7 @@ class AuthController {
         res.send({ msg: 'new User added' });
     }
 
-    signout = (req, res) => {
+    signout = async (req, res) => {
 
         let token = extractTokenFromHeader(req.headers['authorization']);
         let tokens = Database.tokens;
@@ -46,7 +46,7 @@ class AuthController {
         res.send({ success: true });
     }
 
-    verifyEmail = (req, res) => {
+    verifyEmail = async (req, res) => {
         try {
             const found = verificationEvents.emit(req.query.token);
             if (!found) return res.status(400).send('Link expired or already used.');

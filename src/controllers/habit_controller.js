@@ -8,17 +8,17 @@ class HabitController {
 
     constructor() { }
 
-    getAllHabits = (req, res) => {
+    getAllHabits = async (req, res) => {
         var allHabits = database.allHabits;
         res.send({ allHabitsList: allHabits });
     }
 
-    getAllProgress= (req, res) => {
+    getAllProgress= async (req, res) => {
         var progress = database.progress;
         res.send({allProgressList: progress});
     }
 
-    incrementProgress = (req, res) => {
+    incrementProgress = async (req, res) => {
         let success = false;
         Object.keys(req.body).forEach((key) => {
             var progress = database.progress;
